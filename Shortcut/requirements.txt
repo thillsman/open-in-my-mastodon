@@ -1,0 +1,2 @@
+# Created by Tyler Hillsman on 12/20/26.
+shortcutkit==3.2.0 --hash=sha256:7b7a65e12454549b4f3c9cc96baef7bf6cf89979d41f9f234a572538102064a6

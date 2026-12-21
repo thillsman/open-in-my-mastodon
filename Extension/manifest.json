@@ -1,0 +1,21 @@
+{
+  "manifest_version": 3,
+  "name": "Open in my Mastodon",
+  "version": "1.0.0",
+  "author": "Tyler Hillsman",
+  "description": "Open Mastodon posts on the server where you’re signed in.",
+  "permissions": ["storage"],
+  "icons": { "128": "icon.png" },
+  "action": { "default_popup": "settings.html", "default_title": "Open in my Mastodon" },
+  "content_scripts": [{
+    "matches": ["https://*/@*/*", "https://*/users/*/statuses/*"],
+    "js": ["home.js", "open-in-my-mastodon.user.js"],
+    "run_at": "document_start",
+    "all_frames": false
+  }, {
+    "matches": ["https://*/", "https://*/home", "https://*/notifications", "https://*/explore", "https://*/bookmarks"],
+    "js": ["home.js", "detect.js"],
+    "run_at": "document_end",
+    "all_frames": false
+  }]
+}

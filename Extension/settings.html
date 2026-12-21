@@ -1,0 +1,38 @@
+<!doctype html>
+<!-- Created by Tyler Hillsman on 12/20/26. -->
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Open in my Mastodon</title>
+<style>
+  :root {color-scheme: light dark; font: 15px system-ui; accent-color: #6253da}
+  body {width: 292px; margin: 0; padding: 20px}
+  label {display: block; font-weight: 600}
+  label:first-child {display: flex; align-items: center; justify-content: space-between; font-size: 17px}
+  input, button {font: inherit; box-sizing: border-box}
+  input[type=checkbox] {width: 22px; height: 22px; margin: 0}
+  input[type=text], button {width: 100%; padding: 10px; border-radius: 10px; margin-top: 8px; min-height: 44px}
+  input[type=text] {border: 1px solid #8889}
+  button {font-weight: 600; color: white; border: none; background: #5745cd; cursor: pointer}
+  p {margin: 6px 0 18px; font-size: 14px; color: light-dark(#555563,#c5c5d0); line-height: 1.4}
+  output {display: block; text-align:center; margin-top: 8px}
+  output:empty {margin:0}
+  section {border-top: 1px solid #8885; margin-top: 16px; padding-top: 14px}
+  section button {background: transparent; border: 1px solid #8888; color: inherit; overflow-wrap: anywhere}
+  section p {margin: 6px 0}
+</style>
+<form>
+  <label>Open automatically <input type="checkbox" id="enabled"></label>
+  <p>Turn this off to stay on the original server.</p>
+  <label for="home">Home server</label>
+  <input id="home" type="text" placeholder="mastodon.social" inputmode="url" autocapitalize="none" autocomplete="off" spellcheck="false" required>
+  <button disabled>Save</button>
+  <output role="status"></output>
+</form>
+<section hidden>
+  <strong>Suggested servers</strong>
+  <p>Choose a server you recognize to open posts there.</p>
+</section>
+<script src="home.js"></script>
+<script src="settings.js"></script>
+</html>
