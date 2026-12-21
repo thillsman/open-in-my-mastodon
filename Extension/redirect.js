@@ -1,21 +1,5 @@
-// ==UserScript==
-// @name         Open in my Mastodon
-// @namespace    https://github.com/thillsman/open-in-my-mastodon
-// @version      1.0.0
-// @description  Open shared Mastodon posts on your home server automatically.
-// @author       Tyler Hillsman
-// @match        https://*/@*/*
-// @match        https://*/users/*/statuses/*
-// @inject-into  content
-// @run-at       document-start
-// @noframes
-// @grant        none
-// ==/UserScript==
-
 // Created by Tyler Hillsman on 12/20/26.
 (async () => {
-  // Userscripts users can edit this domain. The native extension uses its popup.
-  const userscriptHome = "mastodon.social";
   const source = new URL(location.href);
   if (window !== window.top || source.protocol !== "https:" || source.port ||
       source.username || source.password || source.hash === "#original") return;
@@ -55,13 +39,11 @@
     check();
   }
 
-  let home = userscriptHome;
-  if (typeof readMastodonHome === "function") {
-    try {
-      home = await readMastodonHome();
-    } catch {
-      return; // Keep the original page if the extension cannot read its settings.
-    }
+  let home;
+  try {
+    home = await readMastodonHome();
+  } catch {
+    return; // Leave the original open when Safari settings are unavailable.
   }
   if (home && source.hostname !== home) watchHead(home);
 })();

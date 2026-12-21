@@ -7,6 +7,7 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
+		1D27974CBE2B44DBED81196E /* redirect.js in Resources */ = {isa = PBXBuildFile; fileRef = 8ECB9201AC075521AF8BDA74 /* redirect.js */; };
 		2EEA59A8F912B44C3A741E74 /* SetupView.swift in Sources */ = {isa = PBXBuildFile; fileRef = B648BC2C276AC0960EA4C5A6 /* SetupView.swift */; };
 		4786BB23B3FDB9D24215DA63 /* settings.js in Resources */ = {isa = PBXBuildFile; fileRef = 2568C9E03C7E5AA63223828E /* settings.js */; };
 		6CE918C0C4A77331A671FB17 /* MastodonApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = EFB980353C0F38E28F9C2175 /* MastodonApp.swift */; };
@@ -16,7 +17,6 @@
 		A01DF7E6C76F0D29EF5DA57F /* Safari Extension.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = 385EAA520BE1B9B501370725 /* Safari Extension.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
 		ABB5CED6E159CEA534F0A523 /* icon.png in Resources */ = {isa = PBXBuildFile; fileRef = 28D17C9B7DD00CBAC45782EC /* icon.png */; };
 		B7B76B92936BB785C333DFCD /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 01FF6FFE3715ACA1619728C9 /* Assets.xcassets */; };
-		D49E9526F0D4DB552D9E9FB1 /* open-in-my-mastodon.user.js in Resources */ = {isa = PBXBuildFile; fileRef = 5F14FCD0D9BE01B1E6DE2F1A /* open-in-my-mastodon.user.js */; };
 		D7D75F8E017CC9422D45DACF /* manifest.json in Resources */ = {isa = PBXBuildFile; fileRef = 94B80435EAC7EC394D230903 /* manifest.json */; };
 		F7417899A7DC411EA2356862 /* home.js in Resources */ = {isa = PBXBuildFile; fileRef = BF05DDC30AE5C5DAB3CB729D /* home.js */; };
 /* End PBXBuildFile section */
@@ -53,7 +53,7 @@
 		31BC372EAE7AE92CB42C35CE /* settings.html */ = {isa = PBXFileReference; lastKnownFileType = text.html; path = settings.html; sourceTree = "<group>"; };
 		385EAA520BE1B9B501370725 /* Safari Extension.appex */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = "wrapper.app-extension"; path = "Safari Extension.appex"; sourceTree = BUILT_PRODUCTS_DIR; };
 		52A3D28325EAC6142B89BDFB /* detect.js */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.javascript; path = detect.js; sourceTree = "<group>"; };
-		5F14FCD0D9BE01B1E6DE2F1A /* open-in-my-mastodon.user.js */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.javascript; path = "open-in-my-mastodon.user.js"; sourceTree = "<group>"; };
+		8ECB9201AC075521AF8BDA74 /* redirect.js */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.javascript; path = redirect.js; sourceTree = "<group>"; };
 		94B80435EAC7EC394D230903 /* manifest.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = manifest.json; sourceTree = "<group>"; };
 		B648BC2C276AC0960EA4C5A6 /* SetupView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SetupView.swift; sourceTree = "<group>"; };
 		BF05DDC30AE5C5DAB3CB729D /* home.js */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.javascript; path = home.js; sourceTree = "<group>"; };
@@ -108,7 +108,7 @@
 				BF05DDC30AE5C5DAB3CB729D /* home.js */,
 				28D17C9B7DD00CBAC45782EC /* icon.png */,
 				94B80435EAC7EC394D230903 /* manifest.json */,
-				5F14FCD0D9BE01B1E6DE2F1A /* open-in-my-mastodon.user.js */,
+				8ECB9201AC075521AF8BDA74 /* redirect.js */,
 				31BC372EAE7AE92CB42C35CE /* settings.html */,
 				2568C9E03C7E5AA63223828E /* settings.js */,
 			);
@@ -210,7 +210,7 @@
 				F7417899A7DC411EA2356862 /* home.js in Resources */,
 				ABB5CED6E159CEA534F0A523 /* icon.png in Resources */,
 				D7D75F8E017CC9422D45DACF /* manifest.json in Resources */,
-				D49E9526F0D4DB552D9E9FB1 /* open-in-my-mastodon.user.js in Resources */,
+				1D27974CBE2B44DBED81196E /* redirect.js in Resources */,
 				9F3DF4A7925C4309C7E0C3B0 /* settings.html in Resources */,
 				4786BB23B3FDB9D24215DA63 /* settings.js in Resources */,
 			);

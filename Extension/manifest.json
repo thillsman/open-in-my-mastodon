@@ -9,7 +9,7 @@
   "action": { "default_popup": "settings.html", "default_title": "Open in my Mastodon" },
   "content_scripts": [{
     "matches": ["https://*/@*/*", "https://*/users/*/statuses/*"],
-    "js": ["home.js", "open-in-my-mastodon.user.js"],
+    "js": ["home.js", "redirect.js"],
     "run_at": "document_start",
     "all_frames": false
   }, {

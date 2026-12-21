@@ -44,7 +44,6 @@ struct WebKitTests {
         try await check(post, html, target)
         try await check(original, originalHTML, target.replacingOccurrences(of: "117821545698170244", with: "117820481475553172"))
         try await check(post + "/?utm_source=test&uri=oops#fragment", html, target)
-        try await check(post, html, target, standalone: true)
         try await check(post + "#original", html, nil)
         try await check(post, "<html>No metadata</html>", nil)
         try await check(post, originalHTML, nil)
@@ -69,15 +68,10 @@ struct WebKitTests {
         print("WebKit checks passed")
     }
 
-    static func check(_ source: String, _ html: String, _ expected: String?, standalone: Bool = false) async throws {
+    static func check(_ source: String, _ html: String, _ expected: String?) async throws {
         let configuration = WKWebViewConfiguration()
         configuration.websiteDataStore = .nonPersistent()
-        if standalone {
-            let source = try String(contentsOf: folder.appending(path: "open-in-my-mastodon.user.js"), encoding: .utf8)
-            configuration.userContentController.addUserScript(WKUserScript(source: source, injectionTime: .atDocumentStart, forMainFrameOnly: true))
-        } else {
-            configuration.webExtensionController = controller
-        }
+        configuration.webExtensionController = controller
         let view = WKWebView(frame: .zero, configuration: configuration)
         let nav = Navigation()
         view.navigationDelegate = nav
@@ -91,7 +85,7 @@ struct WebKitTests {
             print("Failed", source, "expected", expected as Any, "got", nav.target as Any, "page", view.url as Any)
             exit(1)
         }
-        print("PASS", source, standalone ? "(standalone)" : "")
+        print("PASS", source)
     }
 
     static func checkSettings(context: WKWebExtensionContext, post: String, html: String, target: String) async throws {
