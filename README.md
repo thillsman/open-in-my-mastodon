@@ -5,6 +5,36 @@
 
 Someone texts you a post from hachyderm.io. You tap it in Safari and land on the same post on **mastodon.social**, ready to reply, favourite, boost, or bookmark. The sender shares the usual link.
 
+## Try Safari’s Describe Extension
+
+On an iPhone with Apple Intelligence and iOS 27 or later, you can try [creating an extension in Safari](https://support.apple.com/guide/iphone/get-extensions-iphab0432bf6/27/ios/27) without installing an app. **This is experimental.** We haven’t verified whether Safari allows generated extensions to redirect automatically between websites.
+
+Sign in to your home server in Safari. Open [this Hachyderm post](https://hachyderm.io/@samhenrigold/117821545698170244), tap **Page Menu → Describe Extension**, and paste the prompt below. If you use a different home server, replace every occurrence of `mastodon.social` with its domain.
+
+```text
+Create an extension called “Open in my Mastodon” that runs automatically on all websites.
+
+Whenever I open a Mastodon post on a server other than mastodon.social,
+immediately redirect me to the same post on mastodon.social, where I’m already signed in.
+
+Detect Mastodon posts by matching URLs like https://example.com/@username/123456789
+and confirming the page contains a link element with type="application/activity+json".
+
+Use this JavaScript for the redirect
+window.location.replace(
+  "https://mastodon.social/authorize_interaction?uri=" +
+  encodeURIComponent(location.origin + location.pathname)
+)
+
+Never redirect pages already on mastodon.social. Ignore profiles, timelines,
+and non-Mastodon websites.
+
+Run automatically as early as possible, with no buttons, prompts, banners,
+or visible interface. Require no external services or libraries.
+```
+
+Tap **Create** if offered, then **Try**. Check that the same post opens on your home server and that you can reply. Tap the checkmark to save.
+
 ## Install the Safari extension
 
 Open in my Mastodon includes everything Safari needs. There are no third-party apps, packages, or services to install. The app currently requires a build from source on iPhone or iPad. There’s no App Store or TestFlight download yet.
